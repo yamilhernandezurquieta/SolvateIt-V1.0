@@ -137,3 +137,7 @@ to move it or rotate it to dissapear the invalid bond. This error raises because
 to place the solvent molecules correctly, in this case it is necessary to adjust manually. IMPORTANT: The
 error are more frecuently in the highest coveraches (100%). This is because is imposible to reach 100% of
 occupation due to the necessary "empty" space between solvent molecules.
+
+
+======================Please Use this citation =====================================================
+Yamil Hernández-Urquieta, Maria Eugenia Castro, & Francisco J. Melendez. (2025). yamilhernandezurquieta/SolvateIt-V1.0: SolvateIt V1.0 (V1.0). Zenodo. https://doi.org/10.5281/zenodo.17612500
