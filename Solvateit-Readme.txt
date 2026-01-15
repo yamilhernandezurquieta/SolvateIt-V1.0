@@ -149,4 +149,4 @@ max_rotation_attempts 150
 	Process: Scores rotations based on interactions (H-bonds, clashes)
 
 ======================Please Use this citation =====================================================
-Yamil Hernández-Urquieta, Maria Eugenia Castro, & Francisco J. Melendez. (2025). yamilhernandezurquieta/SolvateIt-V1.0: SolvateIt V1.0 (V1.0). Zenodo. https://doi.org/10.5281/zenodo.17612500
+Hernandez-Urquieta, Y., Castro, M. E., & Melendez, F. J. (2026). yamilhernandezurquieta/SolvateIt-V1.0: SolvateIt V2.0 (V2.0). Zenodo. https://doi.org/10.5281/zenodo.18260689
