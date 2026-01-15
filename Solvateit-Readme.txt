@@ -1,32 +1,23 @@
 =================================================================================================
 =================================================================================================
-====0000000=================000================================000===========0000000=====000=====
-===000===000================000================================000===========0000000=====000=====
-==000=====000===============000=============================000000000==========000====000000000==
-=000=======000==============000=============================000000000==========000====000000000==
-==0000000===================000================================000=============000=======000=====
+====0000000=================000==============================================0000000==000000000==
+===000===000================000================================000===========0000000==000000000==
+==000=====000===============000================================000=============000=======000=====
+=000=======000==============000=============================000000000==========000=======000=====
+==0000000===================000=============================000000000==========000=======000=====
 =====0000000=====0000000====000=0000========0000==0000000======000====000000===000=======000=====
 ==========000===000===000===000===000======000===000===000=====000===000==000==000=======000=====
 ==000======000=000=====000==000====000====000===000=====000====000===0000000===000=======000=====
 ====000===000===000===000===000=====000==000=====000===00000===000===000=====0000000=====000=====
-=====00000000====0000000===00000=====000000=======0000000=000==000====000000=0000000=====000=====
-=================================================================================================
-===============================000===========000==000000=========================================
-================================000=========000==000==000========================================
-=================================000=======000==000====000=======================================
-==================================000=====000=========000========================================
-===================================000===000========000==========================================
-====================================000=000=======000============================================
-=====================================00000======000000000========================================
+=====00000000====0000000===00000=====000000=======0000000=000=00000===000000=0000000=====000=====
 =================================================================================================
 
-============================What is SolvateIT and how it works?==================================
-SolvateIT is a tcl code based in VMD to form a solvation layer around a solute using only a pdb 
-file of a solute molecule and a pdb file of a solvent molecule. This program was created in 
-Theoretical Chemistry Lab from "Benemérita Universidad Autónoma de Puebla" in Puebla Mexico as a 
-contribution to the chemistry community to help in answering the problem to decide how much 
-molecules use and where place the solvent molecules around a solute to analyze correctly a solute 
-in to the first solvation layer.
+============================What is SolvateIT and how it works?===================================
+SolvateIT is a program to form a solvation layer around a solute using only a pdb file of a
+solute molecule and a pdb file of a solvent molecule. This program was created to help 
+theoretical chemistry scientifics resolving the problem to decide how much molecules use and 
+where place the solvent molecules around a solute to analyze correctly the first solvation layer 
+around a molecule.
 SolvateIT uses an Hybrid Low-Density Network Placement (HLDNP) which combines several techniques:
 	1- Different surface formation to guide the solvent molecules placement:
 		Creates van der Waal (vdw) spheres around each atom with which form Solvent Exclude 
@@ -54,31 +45,22 @@ SolvateIT uses an Hybrid Low-Density Network Placement (HLDNP) which combines se
 		Using different validation under all the code, it is avoid the solvent molecules
 		penetration through the SES.
 
-If the user choosed to visualize the surfaces, when SolvateIT finalize, it will draw the SEA with 
-transparent grey area, the SES with blue points and SAS with green points. If the user choose to
-the surfaces, so will be save SAS-"name", SES-"name" and SEA-"name", where "name" is the system
-name inputted when SolvateIt ask for it.
+When SolvateIT finalize in VMD Display draw the SEA with transparent grey area, the SES with
+blue points and SAS with green points.
 
 ============================How to use SolvateIT?===============================================
-At difference than SolvateIT in its first version which was formed by four files: "SolvateIt.tcl", 
-"SolvateIt2.tcl", "Starting.tcl" and "Run-SolvateIt.bat", in the second version of SolvateIt
-(SolvateIt-V2) it is form by only one file called "SolvateIt.tcl". To execute SolvateIt-V2 follow
-the steps:
+SolvateIT is formed by four files: "SolvateIt.tcl", "SolvateIt2.tcl", "Starting.tcl" and 
+"Run-SolvateIt.bat"
 
-	1- Save SolvateIT.tcl in vmd folder.
-	2- Excecute VMD
-	3- type in the terminal "source SolvateIt.tcl"
+	1- Open SolvateIT.tcl file with text editor.
+		1.1- Modify the solute and solvent file names.
+		1.2- Modify the name of the outputs files.
+		1.3- Determine the parameters values.
+	2- Excecute "Run-SolvateIt.bat"
 
-Inmediatly will appear the name of the code "SolvateIt" and then appear a pop-up to select the
-solute PDB file. After to select the solute appear the question about how many different solvent
-types the user want to use to form the first solvation shell. It is possible to select up to three
-solvent types. After to select the number of different solvent types, then will be open one, two or
-three pop-up to select the different solvent PDB files. Then SolvateIt ask about the total coverage
-percentage and then the coverage percentage per solvent type. The next step is answere is the user
-want to visualize and/or save the different surfaces (SES, SAS and SEA). After that it is neccesary
-write the system name which will be use to name all the output files, and finally appear a summary
-of all the options selected. If is type "yes" then SolvateIt start to creates the solvation shell
-at total percentage inputted but if it type "no" then SolvateIt is stop.
+The four files needs to be in the VMD folder, so when "Run-SolvateIt.bat" is excecuted it will open
+"Starting.tcl" which open VMD and TK-console and inmediatelly read solvent and solute molecules and
+the parameters to subsequently excecute "SolvateIt2.tcl" which contains the code.
 
 ======================What do the output files of SolvateIT contain?============================
 When SolvateIT finalize there are three output files created:
@@ -90,11 +72,6 @@ The file R-name.log contains all the information of all the attemps to place the
 The file R-name.pdb contains all the system formed by the solute molecule and all the solvent 
 molecules.
 The file RS-name.pdb contains the solvent molecules without the solute molecule.
-
-If is choosed SolvateIt also save the different surfaces
-	SAS-name.xyz
-	SES-name.xyz
-	SEA-name.xyz
 
 ====================What does each parameter handle?============================================
 min_atomic_distance 2.7
@@ -146,7 +123,21 @@ max_placement_attempts 1500
 max_rotation_attempts 150
 	Function: Max attempts to rotate a solvent per placement trial.
 	Role: Optimizes orientation randomly (e.g., hydrogen bonding in water).
-	Process: Scores rotations based on interactions (H-bonds, clashes)
+	Process: Scores rotations based on interactions (H-bonds, clashes).
+
+====================What to do next SolvateIT finalize?=========================================
+Fist it is a recomendation to verify that there are not any solvent molecule too close to solute 
+molecule.
+Then it is a recomendation to verify that the solvent molecules are not too close each other. This
+verification we did using GaussView 6.0, Mercury 2022.3.0 and Avogadro. This is because the defition of
+bond distance is different in each software, it is advisable validate the system in the software which will
+be use for the first minimization of energy.
+If in a software there is found solvent molecules enough close to form an invalid bond, it is necessary
+to move it or rotate it to dissapear the invalid bond. This error raises because finalize the attempts
+to place the solvent molecules correctly, in this case it is necessary to adjust manually. IMPORTANT: The
+error are more frecuently in the highest coveraches (100%). This is because is imposible to reach 100% of
+occupation due to the necessary "empty" space between solvent molecules.
+
 
 ======================Please Use this citation =====================================================
 Yamil Hernández-Urquieta, Maria Eugenia Castro, & Francisco J. Melendez. (2025). yamilhernandezurquieta/SolvateIt-V1.0: SolvateIt V1.0 (V1.0). Zenodo. https://doi.org/10.5281/zenodo.17612500
